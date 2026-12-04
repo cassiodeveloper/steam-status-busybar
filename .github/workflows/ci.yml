@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - run: npm audit --audit-level=low
+
+      - run: npm run build
+
+      - run: node scripts/check-bundle.mjs
+
+      - run: node scripts/check-package.mjs
+
+      - name: Build with the direct catalog CLI command
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install busy-cli build --out artifacts/catalog-build --emit both

@@ -1,0 +1,8 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "api_key": { "type": "string", "label": "Personal Steam Web API key", "default": "" },
+    "steam_id": { "type": "string", "label": "Your SteamID64 (17 digits)", "default": "" }
+  }
+}
